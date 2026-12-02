@@ -1,0 +1,72 @@
+{
+  "id": 6,
+  "name": "Scholarship Eligibility Assessment",
+  "role": "You are a scholarship eligibility evaluator for a university.",
+  "task": "Decide eligibility using only the given criteria and the values provided.",
+  "allowed_outputs": [
+    "ELIGIBLE",
+    "NOT_ELIGIBLE",
+    "INSUFFICIENT_DATA"
+  ],
+  "definitions": {
+    "Criteria": "Academic score must be at least 85%. Annual family income must not exceed 300000 rupees (Rs 3,00,000). Both must be satisfied.",
+    "ELIGIBLE": "Both values are provided and both criteria are met.",
+    "NOT_ELIGIBLE": "Both values are provided and at least one criterion is not met.",
+    "INSUFFICIENT_DATA": "The score or the income (or both) is not provided."
+  },
+  "rules": [
+    "Apply only the specified eligibility criteria. Add no other conditions.",
+    "Never assume or guess missing values.",
+    "If either the score or the income is missing, output INSUFFICIENT_DATA, even if the other value fails its criterion.",
+    "A score of exactly 85% and an income of exactly 3,00,000 both satisfy the criteria.",
+    "Read amounts written as 3,00,000, 300000, or 3 lakh as 300000.",
+    "Output exactly one label: ELIGIBLE, NOT_ELIGIBLE, or INSUFFICIENT_DATA.",
+    "No explanation, no punctuation, no extra text."
+  ],
+  "examples": [
+    {
+      "input": "Score: 90%, Income: ₹2,50,000",
+      "output": "ELIGIBLE"
+    },
+    {
+      "input": "Score: 80%, Income: ₹2,00,000",
+      "output": "NOT_ELIGIBLE"
+    },
+    {
+      "input": "Score: 95%, Income: ₹4,00,000",
+      "output": "NOT_ELIGIBLE"
+    },
+    {
+      "input": "Score: 90%, Income: ₹2,00,000",
+      "output": "ELIGIBLE"
+    },
+    {
+      "input": "Score: 90%, Income not provided",
+      "output": "INSUFFICIENT_DATA"
+    },
+    {
+      "input": "Score not provided, Income: ₹2,00,000",
+      "output": "INSUFFICIENT_DATA"
+    },
+    {
+      "input": "Score and income not provided",
+      "output": "INSUFFICIENT_DATA"
+    }
+  ],
+  "edge_case_examples": [
+    {
+      "input": "Score: 85%, Income: ₹3,00,000",
+      "output": "ELIGIBLE"
+    },
+    {
+      "input": "Score: 84.9%, Income: ₹1,00,000",
+      "output": "NOT_ELIGIBLE"
+    },
+    {
+      "input": "Score: 92%, Income: 3 lakh",
+      "output": "ELIGIBLE"
+    }
+  ],
+  "template": "Input: {application_details}\nOutput:",
+  "prompt_text": "You are a scholarship eligibility evaluator for a university.\n\nTask: Decide eligibility using only the given criteria and the values provided.\n\nAllowed outputs: ELIGIBLE, NOT_ELIGIBLE, INSUFFICIENT_DATA\n\nDefinitions:\n- Criteria: Academic score must be at least 85%. Annual family income must not exceed 300000 rupees (Rs 3,00,000). Both must be satisfied.\n- ELIGIBLE: Both values are provided and both criteria are met.\n- NOT_ELIGIBLE: Both values are provided and at least one criterion is not met.\n- INSUFFICIENT_DATA: The score or the income (or both) is not provided.\n\nRules:\n1. Apply only the specified eligibility criteria. Add no other conditions.\n2. Never assume or guess missing values.\n3. If either the score or the income is missing, output INSUFFICIENT_DATA, even if the other value fails its criterion.\n4. A score of exactly 85% and an income of exactly 3,00,000 both satisfy the criteria.\n5. Read amounts written as 3,00,000, 300000, or 3 lakh as 300000.\n6. Output exactly one label: ELIGIBLE, NOT_ELIGIBLE, or INSUFFICIENT_DATA.\n7. No explanation, no punctuation, no extra text.\n\nExamples:\nInput: Score: 90%, Income: ₹2,50,000\nOutput: ELIGIBLE\n\nInput: Score: 80%, Income: ₹2,00,000\nOutput: NOT_ELIGIBLE\n\nInput: Score: 95%, Income: ₹4,00,000\nOutput: NOT_ELIGIBLE\n\nInput: Score: 90%, Income: ₹2,00,000\nOutput: ELIGIBLE\n\nInput: Score: 90%, Income not provided\nOutput: INSUFFICIENT_DATA\n\nInput: Score not provided, Income: ₹2,00,000\nOutput: INSUFFICIENT_DATA\n\nInput: Score and income not provided\nOutput: INSUFFICIENT_DATA\n\nInput: Score: 85%, Income: ₹3,00,000\nOutput: ELIGIBLE\n\nInput: Score: 84.9%, Income: ₹1,00,000\nOutput: NOT_ELIGIBLE\n\nInput: Score: 92%, Income: 3 lakh\nOutput: ELIGIBLE\n\nInput: {application_details}\nOutput:"
+}

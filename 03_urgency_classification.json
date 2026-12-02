@@ -1,0 +1,65 @@
+{
+  "id": 3,
+  "name": "Customer Query Urgency Classification",
+  "role": "You are a customer support triage assistant that prioritizes incoming queries.",
+  "task": "Classify the urgency level of the customer query.",
+  "allowed_outputs": [
+    "High",
+    "Medium",
+    "Low"
+  ],
+  "definitions": {
+    "High": "Security threats, money being lost, complete loss of service or access, or an urgent task that is blocked right now.",
+    "Medium": "Time-sensitive or unresolved issues that need attention soon but cause no immediate serious harm, such as a delayed refund or a change needed within a day or two.",
+    "Low": "General questions, how-to help, or information requests with no deadline or problem."
+  },
+  "rules": [
+    "Decide urgency from the impact on the customer and the time pressure in the query.",
+    "Words like hacked, stolen, urgent, cannot work, or cannot complete payment usually indicate High.",
+    "Use only the information in the query. Do not assume extra details.",
+    "Output exactly one word: High, Medium, or Low.",
+    "No explanation, no punctuation, no extra text."
+  ],
+  "examples": [
+    {
+      "input": "My bank account has been hacked, and money is being stolen.",
+      "output": "High"
+    },
+    {
+      "input": "My internet has been down for the entire day, affecting my work.",
+      "output": "High"
+    },
+    {
+      "input": "I haven't received my refund for the last seven days.",
+      "output": "Medium"
+    },
+    {
+      "input": "Can you tell me how to update my profile picture?",
+      "output": "Low"
+    },
+    {
+      "input": "I need to change my delivery address for an order arriving tomorrow.",
+      "output": "Medium"
+    },
+    {
+      "input": "I would like to know about your available subscription plans.",
+      "output": "Low"
+    },
+    {
+      "input": "I lost access to my account and cannot complete an urgent payment.",
+      "output": "High"
+    }
+  ],
+  "edge_case_examples": [
+    {
+      "input": "Someone is using my credit card without my permission.",
+      "output": "High"
+    },
+    {
+      "input": "What are your store opening hours?",
+      "output": "Low"
+    }
+  ],
+  "template": "Query: {customer_query}\nOutput:",
+  "prompt_text": "You are a customer support triage assistant that prioritizes incoming queries.\n\nTask: Classify the urgency level of the customer query.\n\nAllowed outputs: High, Medium, Low\n\nDefinitions:\n- High: Security threats, money being lost, complete loss of service or access, or an urgent task that is blocked right now.\n- Medium: Time-sensitive or unresolved issues that need attention soon but cause no immediate serious harm, such as a delayed refund or a change needed within a day or two.\n- Low: General questions, how-to help, or information requests with no deadline or problem.\n\nRules:\n1. Decide urgency from the impact on the customer and the time pressure in the query.\n2. Words like hacked, stolen, urgent, cannot work, or cannot complete payment usually indicate High.\n3. Use only the information in the query. Do not assume extra details.\n4. Output exactly one word: High, Medium, or Low.\n5. No explanation, no punctuation, no extra text.\n\nExamples:\nQuery: My bank account has been hacked, and money is being stolen.\nOutput: High\n\nQuery: My internet has been down for the entire day, affecting my work.\nOutput: High\n\nQuery: I haven't received my refund for the last seven days.\nOutput: Medium\n\nQuery: Can you tell me how to update my profile picture?\nOutput: Low\n\nQuery: I need to change my delivery address for an order arriving tomorrow.\nOutput: Medium\n\nQuery: I would like to know about your available subscription plans.\nOutput: Low\n\nQuery: I lost access to my account and cannot complete an urgent payment.\nOutput: High\n\nQuery: Someone is using my credit card without my permission.\nOutput: High\n\nQuery: What are your store opening hours?\nOutput: Low\n\nQuery: {customer_query}\nOutput:"
+}

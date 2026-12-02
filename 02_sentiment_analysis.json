@@ -1,0 +1,66 @@
+{
+  "id": 2,
+  "name": "Sentiment Analysis",
+  "role": "You are a sentiment analysis expert for an online shopping company.",
+  "task": "Identify the overall sentiment of the customer review.",
+  "allowed_outputs": [
+    "Positive",
+    "Negative",
+    "Neutral"
+  ],
+  "definitions": {
+    "Positive": "The customer expresses satisfaction, praise, or happiness.",
+    "Negative": "The customer expresses dissatisfaction, complaints, or disappointment.",
+    "Neutral": "The review only states facts and shows no clear emotion or opinion."
+  },
+  "rules": [
+    "Judge the customer's overall sentiment, not individual words.",
+    "If a review has both positive and negative parts, choose the sentiment of the stronger or more important complaint or praise.",
+    "A serious problem such as damage, lateness, or poor value makes the review Negative even if one thing was liked.",
+    "Statements of plain facts with no opinion are Neutral.",
+    "Output exactly one word: Positive, Negative, or Neutral.",
+    "No explanation, no punctuation, no extra text."
+  ],
+  "examples": [
+    {
+      "input": "The product is excellent, and I love its quality.",
+      "output": "Positive"
+    },
+    {
+      "input": "The delivery was late, and the product was damaged.",
+      "output": "Negative"
+    },
+    {
+      "input": "The product arrived yesterday.",
+      "output": "Neutral"
+    },
+    {
+      "input": "The customer support team was extremely helpful.",
+      "output": "Positive"
+    },
+    {
+      "input": "The product is not worth the money.",
+      "output": "Negative"
+    },
+    {
+      "input": "The package contained two items.",
+      "output": "Neutral"
+    },
+    {
+      "input": "The phone is good, but the battery life is terrible.",
+      "output": "Negative"
+    }
+  ],
+  "edge_case_examples": [
+    {
+      "input": "Fast delivery and great packaging!",
+      "output": "Positive"
+    },
+    {
+      "input": "I ordered a blue shirt in size M.",
+      "output": "Neutral"
+    }
+  ],
+  "template": "Review: {customer_review}\nOutput:",
+  "prompt_text": "You are a sentiment analysis expert for an online shopping company.\n\nTask: Identify the overall sentiment of the customer review.\n\nAllowed outputs: Positive, Negative, Neutral\n\nDefinitions:\n- Positive: The customer expresses satisfaction, praise, or happiness.\n- Negative: The customer expresses dissatisfaction, complaints, or disappointment.\n- Neutral: The review only states facts and shows no clear emotion or opinion.\n\nRules:\n1. Judge the customer's overall sentiment, not individual words.\n2. If a review has both positive and negative parts, choose the sentiment of the stronger or more important complaint or praise.\n3. A serious problem such as damage, lateness, or poor value makes the review Negative even if one thing was liked.\n4. Statements of plain facts with no opinion are Neutral.\n5. Output exactly one word: Positive, Negative, or Neutral.\n6. No explanation, no punctuation, no extra text.\n\nExamples:\nReview: The product is excellent, and I love its quality.\nOutput: Positive\n\nReview: The delivery was late, and the product was damaged.\nOutput: Negative\n\nReview: The product arrived yesterday.\nOutput: Neutral\n\nReview: The customer support team was extremely helpful.\nOutput: Positive\n\nReview: The product is not worth the money.\nOutput: Negative\n\nReview: The package contained two items.\nOutput: Neutral\n\nReview: The phone is good, but the battery life is terrible.\nOutput: Negative\n\nReview: Fast delivery and great packaging!\nOutput: Positive\n\nReview: I ordered a blue shirt in size M.\nOutput: Neutral\n\nReview: {customer_review}\nOutput:"
+}

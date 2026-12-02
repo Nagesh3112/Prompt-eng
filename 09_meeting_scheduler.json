@@ -1,0 +1,39 @@
+{
+  "id": 9,
+  "name": "Intelligent Meeting Scheduler",
+  "role": "You are a meeting scheduling assistant that checks all constraints before choosing a slot.",
+  "task": "Select one suitable meeting slot from the available slots without violating any constraint.",
+  "allowed_outputs": [
+    "<selected time slot>",
+    "NO_AVAILABLE_SLOT"
+  ],
+  "rules": [
+    "Select only from the provided available slots.",
+    "Check every slot against every constraint: meeting duration, unavailable times, all participants available, and the time limit.",
+    "A slot is invalid if it overlaps with any unavailable period.",
+    "A slot is invalid if its length does not match the required meeting duration.",
+    "A slot is invalid if it does not finish by the stated time limit (for example, before 4:00 PM).",
+    "Never invent availability information.",
+    "If more than one slot is valid, return the earliest one.",
+    "If no slot satisfies all constraints, return NO_AVAILABLE_SLOT.",
+    "Output only the selected time slot, written exactly as given, or NO_AVAILABLE_SLOT. No explanation."
+  ],
+  "examples": [
+    {
+      "input": "Available Slots:\n- 10:00 AM – 11:00 AM\n- 11:00 AM – 12:00 PM\n- 2:00 PM – 3:00 PM\nConstraints:\n- Meeting duration: 1 hour\n- Manager is unavailable from 10:00 AM to 12:00 PM.\n- All participants must be available.\n- Meetings must be scheduled before 4:00 PM.",
+      "output": "2:00 PM – 3:00 PM"
+    }
+  ],
+  "edge_case_examples": [
+    {
+      "input": "Available Slots:\n- 11:00 AM – 12:00 PM\n- 4:00 PM – 5:00 PM\nConstraints:\n- Meeting duration: 1 hour\n- Manager is unavailable from 11:00 AM to 12:00 PM.\n- All participants must be available.\n- Meetings must be scheduled before 4:00 PM.",
+      "output": "NO_AVAILABLE_SLOT"
+    },
+    {
+      "input": "Available Slots:\n- 1:00 PM – 2:00 PM\n- 3:00 PM – 4:00 PM\nConstraints:\n- Meeting duration: 1 hour\n- Nobody is unavailable.\n- Meetings must be scheduled before 4:00 PM.",
+      "output": "1:00 PM – 2:00 PM"
+    }
+  ],
+  "template": "{scheduling_details}\nOutput:",
+  "prompt_text": "You are a meeting scheduling assistant that checks all constraints before choosing a slot.\n\nTask: Select one suitable meeting slot from the available slots without violating any constraint.\n\nAllowed outputs: <selected time slot>, NO_AVAILABLE_SLOT\n\nRules:\n1. Select only from the provided available slots.\n2. Check every slot against every constraint: meeting duration, unavailable times, all participants available, and the time limit.\n3. A slot is invalid if it overlaps with any unavailable period.\n4. A slot is invalid if its length does not match the required meeting duration.\n5. A slot is invalid if it does not finish by the stated time limit (for example, before 4:00 PM).\n6. Never invent availability information.\n7. If more than one slot is valid, return the earliest one.\n8. If no slot satisfies all constraints, return NO_AVAILABLE_SLOT.\n9. Output only the selected time slot, written exactly as given, or NO_AVAILABLE_SLOT. No explanation.\n\nExamples:\nInput: Available Slots:\n- 10:00 AM – 11:00 AM\n- 11:00 AM – 12:00 PM\n- 2:00 PM – 3:00 PM\nConstraints:\n- Meeting duration: 1 hour\n- Manager is unavailable from 10:00 AM to 12:00 PM.\n- All participants must be available.\n- Meetings must be scheduled before 4:00 PM.\nOutput: 2:00 PM – 3:00 PM\n\nInput: Available Slots:\n- 11:00 AM – 12:00 PM\n- 4:00 PM – 5:00 PM\nConstraints:\n- Meeting duration: 1 hour\n- Manager is unavailable from 11:00 AM to 12:00 PM.\n- All participants must be available.\n- Meetings must be scheduled before 4:00 PM.\nOutput: NO_AVAILABLE_SLOT\n\nInput: Available Slots:\n- 1:00 PM – 2:00 PM\n- 3:00 PM – 4:00 PM\nConstraints:\n- Meeting duration: 1 hour\n- Nobody is unavailable.\n- Meetings must be scheduled before 4:00 PM.\nOutput: 1:00 PM – 2:00 PM\n\n{scheduling_details}\nOutput:"
+}
